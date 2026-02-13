@@ -1,68 +1,68 @@
-﻿# 🔧 Guia de Desenvolvimento
+﻿# 🔧 Development Guide
 
-## Adicionando Novas Funcionalidades
+## Adding New Features
 
-Este guia ajuda você a estender a aplicação seguindo os mesmos padrões já implementados.
+This guide helps you extend the application following the same patterns already implemented.
 
 ---
 
-## 📝 Como Adicionar uma Nova Entidade
+## 📝 How to Add a New Entity
 
-### 1. Criar a Entidade no Domain
+### 1. Create the Entity in Domain
 
-**Arquivo**: `CustomerManagement.Domain/Entities/NovaEntidade.cs`
+**File**: `CustomerManagement.Domain/Entities/NewEntity.cs`
 
 ```csharp
 namespace CustomerManagement.Domain.Entities;
 
-public class NovaEntidade
+public class NewEntity
 {
     public Guid Id { get; private set; }
-    public string Propriedade { get; private set; }
+    public string Property { get; private set; }
 
-    private NovaEntidade()
+    private NewEntity()
     {
     }
 
-    public NovaEntidade(string propriedade) : this()
+    public NewEntity(string property) : this()
     {
         Id = Guid.NewGuid();
-        SetPropriedade(propriedade);
+        SetProperty(property);
     }
 
-    public void SetPropriedade(string propriedade)
+    public void SetProperty(string property)
     {
-        if (string.IsNullOrWhiteSpace(propriedade))
-            throw new ArgumentException("Propriedade não pode ser vazia.", nameof(propriedade));
-        
-        Propriedade = propriedade.Trim();
+        if (string.IsNullOrWhiteSpace(property))
+            throw new ArgumentException("Property cannot be empty.", nameof(property));
+
+        Property = property.Trim();
     }
 
-    public void Update(string propriedade)
+    public void Update(string property)
     {
-        SetPropriedade(propriedade);
+        SetProperty(property);
     }
 }
 ```
 
-### 2. Criar a Interface do Repositório
+### 2. Create the Repository Interface
 
-**Arquivo**: `CustomerManagement.Domain/Interfaces/INovaEntidadeRepository.cs`
+**File**: `CustomerManagement.Domain/Interfaces/INewEntityRepository.cs`
 
 ```csharp
 using CustomerManagement.Domain.Entities;
 
 namespace CustomerManagement.Domain.Interfaces;
 
-public interface INovaEntidadeRepository : IRepository<NovaEntidade>
+public interface INewEntityRepository : IRepository<NewEntity>
 {
-    // Métodos específicos se necessário
+    // Specific methods if needed
 }
 ```
 
-### 3. Criar o Serviço na Application
+### 3. Create the Service in Application
 
-**Arquivo**: `CustomerManagement.Application/Services/NovaEntidadeService.cs`
+**File**: `CustomerManagement.Application/Services/NewEntityService.cs`
 
 ```csharp
 using CustomerManagement.Domain.Entities;
@@ -70,39 +70,39 @@ using CustomerManagement.Domain.Interfaces;
 
 namespace CustomerManagement.Application.Services;
 
-public class NovaEntidadeService
+public class NewEntityService
 {
-    private readonly INovaEntidadeRepository _repository;
+    private readonly INewEntityRepository _repository;
 
-    public NovaEntidadeService(INovaEntidadeRepository repository)
+    public NewEntityService(INewEntityRepository repository)
     {
         _repository = repository;
     }
 
-    public async Task<IEnumerable<NovaEntidade>> GetAllAsync()
+    public async Task<IEnumerable<NewEntity>> GetAllAsync()
     {
         return await _repository.GetAllAsync();
     }
 
-    public async Task<NovaEntidade?> GetByIdAsync(Guid id)
+    public async Task<NewEntity?> GetByIdAsync(Guid id)
     {
         return await _repository.GetByIdAsync(id);
     }
 
-    public async Task CreateAsync(string propriedade)
+    public async Task CreateAsync(string property)
     {
-        var entidade = new NovaEntidade(propriedade);
-        await _repository.AddAsync(entidade);
+        var entity = new NewEntity(property);
+        await _repository.AddAsync(entity);
     }
 
-    public async Task UpdateAsync(Guid id, string propriedade)
+    public async Task UpdateAsync(Guid id, string property)
     {
-        var entidade = await _repository.GetByIdAsync(id);
-        if (entidade == null)
-            throw new InvalidOperationException("Entidade não encontrada.");
+        var entity = await _repository.GetByIdAsync(id);
+        if (entity == null)
+            throw new InvalidOperationException("Entity not found.");
 
-        entidade.Update(propriedade);
-        await _repository.UpdateAsync(entidade);
+        entity.Update(property);
+        await _repository.UpdateAsync(entity);
     }
 
     public async Task DeleteAsync(Guid id)
@@ -112,27 +112,27 @@ public class NovaEntidadeService
 }
 ```
 
-### 4. Configurar no DbContext
+### 4. Configure in DbContext
 
-**Arquivo**: `CustomerManagement.Infrastructure/Data/ApplicationDbContext.cs`
+**File**: `CustomerManagement.Infrastructure/Data/ApplicationDbContext.cs`
 
-Adicionar:
+Add:
 ```csharp
-public DbSet<NovaEntidade> NovasEntidades { get; set; }
+public DbSet<NewEntity> NewEntities { get; set; }
 ```
 
-E no `OnModelCreating`:
+And in `OnModelCreating`:
 ```csharp
-modelBuilder.Entity<NovaEntidade>(entity =>
+modelBuilder.Entity<NewEntity>(entity =>
 {
     entity.HasKey(e => e.Id);
-    entity.Property(e => e.Propriedade).IsRequired().HasMaxLength(100);
+    entity.Property(e => e.Property).IsRequired().HasMaxLength(100);
 });
 ```
 
-### 5. Criar o Repositório
+### 5. Create the Repository
 
-**Arquivo**: `CustomerManagement.Infrastructure/Repositories/NovaEntidadeRepository.cs`
+**File**: `CustomerManagement.Infrastructure/Repositories/NewEntityRepository.cs`
 
 ```csharp
 using CustomerManagement.Domain.Entities;
@@ -141,27 +141,27 @@ using CustomerManagement.Infrastructure.Data;
 
 namespace CustomerManagement.Infrastructure.Repositories;
 
-public class NovaEntidadeRepository : Repository<NovaEntidade>, INovaEntidadeRepository
+public class NewEntityRepository : Repository<NewEntity>, INewEntityRepository
 {
-    public NovaEntidadeRepository(ApplicationDbContext context) : base(context)
+    public NewEntityRepository(ApplicationDbContext context) : base(context)
     {
     }
 }
 ```
 
-### 6. Registrar no DependencyInjection
+### 6. Register in DependencyInjection
 
-**Arquivo**: `CustomerManagement.Infrastructure/DependencyInjection.cs`
+**File**: `CustomerManagement.Infrastructure/DependencyInjection.cs`
 
-Adicionar:
+Add:
 ```csharp
-services.AddScoped<INovaEntidadeRepository, NovaEntidadeRepository>();
-services.AddScoped<NovaEntidadeService>();
+services.AddScoped<INewEntityRepository, NewEntityRepository>();
+services.AddScoped<NewEntityService>();
 ```
 
-### 7. Criar o ViewModel de Lista
+### 7. Create the List ViewModel
 
-**Arquivo**: `CustomerManagement.WPF/ViewModels/NovaEntidadeListViewModel.cs`
+**File**: `CustomerManagement.WPF/ViewModels/NewEntityListViewModel.cs`
 
 ```csharp
 using System.Collections.ObjectModel;
@@ -175,13 +175,13 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace CustomerManagement.WPF.ViewModels;
 
-public class NovaEntidadeListViewModel : ViewModelBase
+public class NewEntityListViewModel : ViewModelBase
 {
-    private readonly NovaEntidadeService _service;
+    private readonly NewEntityService _service;
     private readonly IServiceProvider _serviceProvider;
-    private ObservableCollection<NovaEntidade> _items;
+    private ObservableCollection<NewEntity> _items;
 
-    public ObservableCollection<NovaEntidade> Items
+    public ObservableCollection<NewEntity> Items
     {
         get => _items;
         set => SetProperty(ref _items, value);
@@ -192,11 +192,11 @@ public class NovaEntidadeListViewModel : ViewModelBase
     public ICommand DeleteCommand { get; }
     public ICommand RefreshCommand { get; }
 
-    public NovaEntidadeListViewModel(NovaEntidadeService service, IServiceProvider serviceProvider)
+    public NewEntityListViewModel(NewEntityService service, IServiceProvider serviceProvider)
     {
         _service = service;
         _serviceProvider = serviceProvider;
-        _items = new ObservableCollection<NovaEntidade>();
+        _items = new ObservableCollection<NewEntity>();
 
         AddCommand = new RelayCommand(_ => Add());
         EditCommand = new RelayCommand(Edit, CanEditOrDelete);
@@ -211,17 +211,17 @@ public class NovaEntidadeListViewModel : ViewModelBase
         try
         {
             var items = await _service.GetAllAsync();
-            Items = new ObservableCollection<NovaEntidade>(items);
+            Items = new ObservableCollection<NewEntity>(items);
         }
         catch (Exception ex)
         {
-            MessageBox.Show($"Erro ao carregar: {ex.Message}", "Erro", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show($"Error loading: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
 
     private void Add()
     {
-        var formView = _serviceProvider.GetRequiredService<NovaEntidadeFormView>();
+        var formView = _serviceProvider.GetRequiredService<NewEntityFormView>();
         if (formView.ShowDialog() == true)
         {
             LoadAsync();
@@ -230,9 +230,9 @@ public class NovaEntidadeListViewModel : ViewModelBase
 
     private void Edit(object? parameter)
     {
-        if (parameter is NovaEntidade item)
+        if (parameter is NewEntity item)
         {
-            var formView = _serviceProvider.GetRequiredService<NovaEntidadeFormView>();
+            var formView = _serviceProvider.GetRequiredService<NewEntityFormView>();
             formView.SetItem(item);
             if (formView.ShowDialog() == true)
             {
@@ -243,11 +243,11 @@ public class NovaEntidadeListViewModel : ViewModelBase
 
     private async void Delete(object? parameter)
     {
-        if (parameter is NovaEntidade item)
+        if (parameter is NewEntity item)
         {
             var result = MessageBox.Show(
-                $"Tem certeza que deseja excluir '{item.Propriedade}'?",
-                "Confirmar Exclusão",
+                $"Are you sure you want to delete '{item.Property}'?",
+                "Confirm Deletion",
                 MessageBoxButton.YesNo,
                 MessageBoxImage.Question);
 
@@ -257,11 +257,11 @@ public class NovaEntidadeListViewModel : ViewModelBase
                 {
                     await _service.DeleteAsync(item.Id);
                     LoadAsync();
-                    MessageBox.Show("Excluído com sucesso!", "Sucesso", MessageBoxButton.OK, MessageBoxImage.Information);
+                    MessageBox.Show("Deleted successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show($"Erro ao excluir: {ex.Message}", "Erro", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show($"Error deleting: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
         }
@@ -269,20 +269,20 @@ public class NovaEntidadeListViewModel : ViewModelBase
 
     private bool CanEditOrDelete(object? parameter)
     {
-        return parameter is NovaEntidade;
+        return parameter is NewEntity;
     }
 }
 ```
 
-### 8. Criar a View de Lista
+### 8. Create the List View
 
-**Arquivo**: `CustomerManagement.WPF/Views/NovaEntidadeListView.xaml`
+**File**: `CustomerManagement.WPF/Views/NewEntityListView.xaml`
 
 ```xaml
-<Window x:Class="CustomerManagement.WPF.Views.NovaEntidadeListView"
+<Window x:Class="CustomerManagement.WPF.Views.NewEntityListView"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Lista de Entidades" Height="600" Width="800"
+        Title="Entity List" Height="600" Width="800"
         WindowStartupLocation="CenterScreen">
     <Grid>
         <Grid.RowDefinitions>
@@ -292,18 +292,18 @@ public class NovaEntidadeListViewModel : ViewModelBase
 
         <Border Grid.Row="0" Background="#2196F3" Padding="15">
             <Grid>
-                <TextBlock Text="Lista de Entidades" 
+                <TextBlock Text="Entity List"
                            FontSize="24" 
                            FontWeight="Bold" 
                            Foreground="White"
                            VerticalAlignment="Center"/>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                    <Button Content="Adicionar" 
+                    <Button Content="Add" 
                             Command="{Binding AddCommand}"
                             Margin="5" Padding="15,8"
                             Background="White" Foreground="#2196F3"
                             BorderThickness="0" FontWeight="Bold" Cursor="Hand"/>
-                    <Button Content="Atualizar" 
+                    <Button Content="Refresh" 
                             Command="{Binding RefreshCommand}"
                             Margin="5" Padding="15,8"
                             Background="White" Foreground="#2196F3"
@@ -319,25 +319,25 @@ public class NovaEntidadeListViewModel : ViewModelBase
                   IsReadOnly="True"
                   Margin="10">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="Propriedade" Binding="{Binding Propriedade}" Width="*"/>
-                <DataGridTemplateColumn Header="Ações" Width="120">
+                <DataGridTextColumn Header="Property" Binding="{Binding Property}" Width="*"/>
+                <DataGridTemplateColumn Header="Actions" Width="120">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                                <Button Content="✏" 
+                                <Button Content="✏"
                                         Command="{Binding DataContext.EditCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
                                         CommandParameter="{Binding}"
                                         Width="35" Height="35" Margin="2"
                                         Background="#2196F3" Foreground="White"
                                         BorderThickness="0" FontSize="16"
-                                        ToolTip="Editar" Cursor="Hand"/>
-                                <Button Content="🗑" 
+                                        ToolTip="Edit" Cursor="Hand"/>
+                                <Button Content="🗑"
                                         Command="{Binding DataContext.DeleteCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
                                         CommandParameter="{Binding}"
                                         Width="35" Height="35" Margin="2"
                                         Background="#f44336" Foreground="White"
                                         BorderThickness="0" FontSize="16"
-                                        ToolTip="Excluir" Cursor="Hand"/>
+                                        ToolTip="Delete" Cursor="Hand"/>
                             </StackPanel>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
@@ -350,24 +350,24 @@ public class NovaEntidadeListViewModel : ViewModelBase
 
 ---
 
-## 🎨 Customização de Cores
+## 🎨 Color Customization
 
-### Esquema de Cores Atual
+### Current Color Scheme
 
 ```csharp
-// Verde - Clientes
+// Green - Customers
 Background="#4CAF50"
 Hover="#45a049"
 
-// Azul - Tipos de Conta
+// Blue - Account Types
 Background="#2196F3"
 Hover="#0b7dda"
 
-// Vermelho - Excluir
+// Red - Delete
 Background="#f44336"
 Hover="#da190b"
 
-// Cinza - Cancelar
+// Gray - Cancel
 Background="#757575"
 Hover="#616161"
 ```
@@ -376,32 +376,32 @@ Hover="#616161"
 
 ## 🔍 Debugging
 
-### Pontos de Atenção
+### Points of Attention
 
-1. **Sempre usar async/await** para operações de banco de dados
-2. **Validar no domínio** antes de salvar
-3. **Usar try/catch** nos ViewModels para capturar erros
-4. **Invocar OnPropertyChanged** ao alterar propriedades
+1. **Always use async/await** for database operations
+2. **Validate in domain** before saving
+3. **Use try/catch** in ViewModels to catch errors
+4. **Invoke OnPropertyChanged** when changing properties
 
-### Ferramentas Úteis
+### Useful Tools
 
-- **Entity Framework Profiler**: Para monitorar queries SQL
-- **DB Browser for SQLite**: Para visualizar o banco de dados
-- **Snoop WPF**: Para debug visual de WPF
+- **Entity Framework Profiler**: To monitor SQL queries
+- **DB Browser for SQLite**: To view the database
+- **Snoop WPF**: For WPF visual debugging
 
 ---
 
-## 📚 Recursos Adicionais
+## 📚 Additional Resources
 
-### Documentação Oficial
+### Official Documentation
 - [Entity Framework Core](https://docs.microsoft.com/ef/core/)
 - [WPF](https://docs.microsoft.com/dotnet/desktop/wpf/)
 - [Clean Architecture](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html)
 
-### Padrões
+### Patterns
 - [MVVM Pattern](https://docs.microsoft.com/archive/msdn-magazine/2009/february/patterns-wpf-apps-with-the-model-view-viewmodel-design-pattern)
 - [Repository Pattern](https://docs.microsoft.com/dotnet/architecture/microservices/microservice-ddd-cqrs-patterns/infrastructure-persistence-layer-design)
 
 ---
 
-*Mantenha o código limpo e siga os padrões estabelecidos!* ✨
+*Keep the code clean and follow the established patterns!* ✨

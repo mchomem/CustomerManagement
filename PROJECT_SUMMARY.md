@@ -1,16 +1,16 @@
-﻿# 🎉 Aplicação Customer Management - Criada com Sucesso!
+﻿# 🎉 Customer Management Application - Successfully Created!
 
-## ✅ Status do Projeto
+## ✅ Project Status
 
-**Build Status**: ✅ Compilando com Sucesso (Debug e Release)
+**Build Status**: ✅ Successfully Compiling (Debug and Release)
 
-**Tecnologias**: .NET 8.0 | WPF | Entity Framework Core | SQLite
+**Technologies**: .NET 8.0 | WPF | Entity Framework Core | SQLite
 
 ---
 
-## 📊 Resumo da Aplicação
+## 📊 Application Summary
 
-### 🏗️ Arquitetura Implementada
+### 🏗️ Implemented Architecture
 
 ```
 ┌─────────────────────────────────────────────────────┐
@@ -51,77 +51,77 @@
 | Propriedade | Tipo | Validações |
 |------------|------|------------|
 | Id | Guid | PK |
-| Name | string | Mín: 3, Máx: 100 |
-| Birthdate | DateTime | Idade: 18-120 anos |
+| Name | string | Min: 3, Max: 100 |
+| Birthdate | DateTime | Age: 18-120 years |
 | Active | bool | - |
-| TypeAccountId | Guid | FK obrigatório |
+| TypeAccountId | Guid | Required FK |
 
 ### 💎 TypeAccount
-| Propriedade | Tipo | Validações |
+| Property | Type | Validations |
 |------------|------|------------|
 | Id | Guid | PK |
-| Name | string | Mín: 2, Máx: 50 |
+| Name | string | Min: 2, Max: 50 |
 
-**Dados Iniciais**: Diamond, Gold, Platine, Silver, Iron
-
----
-
-## 🖥️ Telas Implementadas
-
-### 1️⃣ Página Principal (Home)
-- 🏠 Tela inicial sem login
-- 📋 2 botões de navegação principais
-
-### 2️⃣ Gerenciamento de Clientes
-- 📊 Listagem com DataGrid
-- ➕ Adicionar novo cliente
-- ✏️ Editar cliente (ícone de lápis)
-- 🗑️ Excluir cliente (ícone de lixeira) + confirmação
-
-### 3️⃣ Gerenciamento de Tipos de Conta
-- 📊 Listagem com DataGrid
-- ➕ Adicionar novo tipo
-- ✏️ Editar tipo (ícone de lápis)
-- 🗑️ Excluir tipo (ícone de lixeira) + confirmação
+**Initial Data**: Diamond, Gold, Platine, Silver, Iron
 
 ---
 
-## 🎨 Interface de Usuário
+## 🖥️ Implemented Screens
+
+### 1️⃣ Main Page (Home)
+- 🏠 Initial screen without login
+- 📋 2 main navigation buttons
+
+### 2️⃣ Customer Management
+- 📊 DataGrid listing
+- ➕ Add new customer
+- ✏️ Edit customer (pencil icon)
+- 🗑️ Delete customer (trash icon) + confirmation
+
+### 3️⃣ Account Type Management
+- 📊 DataGrid listing
+- ➕ Add new type
+- ✏️ Edit type (pencil icon)
+- 🗑️ Delete type (trash icon) + confirmation
+
+---
+
+## 🎨 User Interface
 
 ### Design
-- ✅ Interface limpa e moderna
-- ✅ Cores diferenciadas por módulo
-  - 🟢 Verde (#4CAF50) - Clientes
-  - 🔵 Azul (#2196F3) - Tipos de Conta
-- ✅ Botões com hover effects
-- ✅ Ícones visuais para ações
+- ✅ Clean and modern interface
+- ✅ Different colors by module
+  - 🟢 Green (#4CAF50) - Customers
+  - 🔵 Blue (#2196F3) - Account Types
+- ✅ Buttons with hover effects
+- ✅ Visual icons for actions
 
-### Usabilidade
-- ✅ Formulários com validação em tempo real
-- ✅ Mensagens de sucesso/erro
-- ✅ Diálogos de confirmação
-- ✅ Feedback visual em todas as ações
+### Usability
+- ✅ Forms with real-time validation
+- ✅ Success/error messages
+- ✅ Confirmation dialogs
+- ✅ Visual feedback on all actions
 
 ---
 
-## 🗄️ Banco de Dados
+## 🗄️ Database
 
-**Tipo**: SQLite
+**Type**: SQLite
 
-**Localização**: Mesmo diretório do executável
+**Location**: Same directory as executable
 ```
 CustomerManagement.WPF/bin/Debug/net8.0-windows/CustomerManagement.db
 ```
 
-**Criação**: Automática na primeira execução
+**Creation**: Automatic on first run
 
-**Migrações**: EnsureCreated com Seed Data
+**Migrations**: EnsureCreated with Seed Data
 
 ---
 
-## 🔧 Padrões e Práticas
+## 🔧 Patterns and Practices
 
-### ✅ Padrões Implementados
+### ✅ Implemented Patterns
 - ✅ Clean Architecture
 - ✅ MVVM (Model-View-ViewModel)
 - ✅ Repository Pattern
@@ -129,18 +129,18 @@ CustomerManagement.WPF/bin/Debug/net8.0-windows/CustomerManagement.db
 - ✅ Dependency Injection
 - ✅ Command Pattern (RelayCommand)
 
-### ✅ Boas Práticas
-- ✅ Separação de responsabilidades
-- ✅ Validação de domínio nas entidades
-- ✅ Uso de interfaces para abstração
-- ✅ Código organizado e limpo
-- ✅ Async/Await para operações I/O
+### ✅ Best Practices
+- ✅ Separation of concerns
+- ✅ Domain validation in entities
+- ✅ Use of interfaces for abstraction
+- ✅ Clean and organized code
+- ✅ Async/Await for I/O operations
 
 ---
 
-## 📦 Pacotes NuGet Utilizados
+## 📦 NuGet Packages Used
 
-| Pacote | Versão | Projeto |
+| Package | Version | Project |
 |--------|--------|---------|
 | Microsoft.EntityFrameworkCore.Sqlite | 8.0.0 | Infrastructure |
 | Microsoft.EntityFrameworkCore.Design | 8.0.0 | Infrastructure |
@@ -148,23 +148,23 @@ CustomerManagement.WPF/bin/Debug/net8.0-windows/CustomerManagement.db
 
 ---
 
-## 🚀 Como Executar
+## 🚀 How to Run
 
-### Opção 1: Visual Studio
-1. Abrir `CustomerManagement.slnx`
-2. Definir `CustomerManagement.WPF` como projeto de inicialização
-3. Pressionar `F5`
+### Option 1: Visual Studio
+1. Open `CustomerManagement.slnx`
+2. Set `CustomerManagement.WPF` as startup project
+3. Press `F5`
 
-### Opção 2: Linha de Comando
+### Option 2: Command Line
 ```bash
 dotnet run --project CustomerManagement.WPF
 ```
 
 ---
 
-## 📁 Arquivos Criados
+## 📁 Created Files
 
-### Total: 30+ arquivos organizados em 4 projetos
+### Total: 30+ files organized in 4 projects
 
 ```
 ✅ CustomerManagement.Domain/
@@ -211,28 +211,28 @@ dotnet run --project CustomerManagement.WPF
 
 ---
 
-## ✨ Próximos Passos
+## ✨ Next Steps
 
-1. **Executar a aplicação**
+1. **Run the application**
    ```bash
    dotnet run --project CustomerManagement.WPF
    ```
 
-2. **Testar as funcionalidades**
-   - Criar tipos de conta
-   - Cadastrar clientes
-   - Editar registros
-   - Excluir com confirmação
+2. **Test the functionalities**
+   - Create account types
+   - Register customers
+   - Edit records
+   - Delete with confirmation
 
-3. **Verificar o banco de dados**
-   - O arquivo .db será criado automaticamente
-   - Você pode usar ferramentas como DB Browser for SQLite para visualizar
+3. **Check the database**
+   - The .db file will be created automatically
+   - You can use tools like DB Browser for SQLite to view
 
 ---
 
-## 🎯 Requisitos Atendidos
+## 🎯 Requirements Met
 
-| Requisito | Status |
+| Requirement | Status |
 |-----------|--------|
 | C# .NET 8 | ✅ |
 | SQLite | ✅ |
@@ -240,24 +240,24 @@ dotnet run --project CustomerManagement.WPF
 | Repository Pattern | ✅ |
 | Clean Architecture | ✅ |
 | Rich Domain Model | ✅ |
-| BD no diretório do executável | ✅ |
+| DB in executable directory | ✅ |
 | WPF | ✅ |
 | MVVM | ✅ |
-| Página Home | ✅ |
-| Listagem Clientes | ✅ |
-| Listagem Tipos de Conta | ✅ |
-| CRUD Completo | ✅ |
-| Ícones de Ações | ✅ |
-| Confirmação de Exclusão | ✅ |
+| Home Page | ✅ |
+| Customer Listing | ✅ |
+| Account Type Listing | ✅ |
+| Complete CRUD | ✅ |
+| Action Icons | ✅ |
+| Delete Confirmation | ✅ |
 
 ---
 
-## 🏆 Sucesso!
+## 🏆 Success!
 
-**A aplicação está pronta para uso!** 🎉
+**The application is ready to use!** 🎉
 
-Todos os requisitos foram implementados seguindo as melhores práticas de desenvolvimento .NET.
+All requirements were implemented following .NET development best practices.
 
 ---
 
-*Desenvolvido com ❤️ usando .NET 8 e Clean Architecture*
+*Developed with ❤️ using .NET 8 and Clean Architecture*
