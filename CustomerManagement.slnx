@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="CustomerManagement.Application/CustomerManagement.Application.csproj" />
+  <Project Path="CustomerManagement.Domain/CustomerManagement.Domain.csproj" />
+  <Project Path="CustomerManagement.Infrastructure/CustomerManagement.Infrastructure.csproj" />
+  <Project Path="CustomerManagement.WPF/CustomerManagement.WPF.csproj" />
+</Solution>
